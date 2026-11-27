@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ГДЗ</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--paper:#f3f7fd;--grid:rgba(60,110,200,.06);--margin:rgba(235,80,80,.22);--tx:#14213d;--sub:#5d6b85;--card:#fff;--sh:rgba(20,33,61,.10);color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#10182a;--grid:rgba(120,160,255,.05);--margin:rgba(255,110,110,.2);--tx:#eaf0ff;--sub:#93a3c4;--card:#1a2540;--sh:rgba(0,0,0,.3)}}
+:root[data-theme="dark"]{--paper:#10182a;--grid:rgba(120,160,255,.05);--margin:rgba(255,110,110,.2);--tx:#eaf0ff;--sub:#93a3c4;--card:#1a2540;--sh:rgba(0,0,0,.3)}
+*{box-sizing:border-box;margin:0}
+html,body{min-height:100%;color:var(--tx);font:16px/1.35 -apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;-webkit-tap-highlight-color:transparent}
+body{background-color:var(--paper);background-image:linear-gradient(90deg,transparent 40px,var(--margin) 40px,var(--margin) 42px,transparent 42px),linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:100% 100%,24px 24px,24px 24px;background-attachment:local}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid #6a8caf;outline-offset:2px}
+main{max-width:520px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top,0px)) 16px calc(32px + env(safe-area-inset-bottom,0px)) 56px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;min-height:34px}
+.chip{padding:6px 12px;border-radius:99px;background:var(--card);font-size:14px;font-weight:600;box-shadow:0 1px 3px var(--sh)}
+h1{font-size:32px;font-weight:700;letter-spacing:-.025em;line-height:1.1;margin:12px 0 20px}
+h3{font-size:15px;font-weight:700;color:var(--sub);margin:26px 0 8px}
+.scr{animation:in .22s ease}
+@keyframes in{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+.site{display:flex;align-items:center;gap:14px;width:100%;padding:12px;margin-bottom:10px;border-radius:18px;background:var(--card);box-shadow:0 1px 3px var(--sh);text-align:left}
+.site:active,.cell:active,.cover:active,.rec:active{transform:translateY(2px) scale(.98)}
+.dot{flex:none;width:48px;height:48px;border-radius:15px;background:var(--c);color:#fff;font-weight:600;font-size:22px;display:grid;place-items:center}
+.site b{font-size:19px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 12px;padding:4px 4px 0}
+.cell{aspect-ratio:1;border-radius:16px;background:var(--c);color:#fff;font-size:26px;font-weight:600;box-shadow:0 1px 3px var(--sh)}
+.sub2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cover{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:136px;padding:14px 12px 12px 24px;border-radius:5px 16px 16px 5px;color:#fff;text-align:left;background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:0 3px 10px var(--sh)}
+.cover::before{content:"";position:absolute;left:0;top:0;bottom:0;width:11px;background:rgba(0,0,0,.24);border-radius:5px 0 0 5px}
+.cover .em{position:absolute;right:10px;top:8px;font-size:28px;opacity:.85}
+.cover b{font-size:18px;line-height:1.15}
+.cover small{opacity:.88;font-size:13px;margin-top:2px}
+.cover.big{min-height:116px;pointer-events:none;margin-bottom:22px}
+.num{display:flex;align-items:baseline;gap:10px;border-bottom:3px solid var(--c1);padding-bottom:4px}
+.num span{font-size:34px;font-weight:600;color:var(--c1)}
+.num input{flex:1;min-width:0;font-size:38px;font-weight:600;background:transparent;border:0;outline:0;letter-spacing:-.02em}
+.err{color:#d6453d;font-size:14px;min-height:22px;margin-top:6px}
+.go{width:100%;margin-top:6px;padding:16px;border-radius:16px;background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;font-weight:600;font-size:17px;box-shadow:0 2px 6px var(--sh)}
+.go:active{transform:scale(.98)}
+.ghost{display:block;width:100%;padding:16px 0;color:var(--c1);font-weight:700;font-size:16px}
+.rec{display:block;width:100%;text-align:left;padding:11px 14px;margin-bottom:8px;border-radius:14px;background:var(--card);box-shadow:0 1px 3px var(--sh);font-weight:600}
+.rec small{display:block;color:var(--sub);font-weight:500}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <div class="chips" id="chips"></div>
+  <h1 id="title"></h1>
+  <div id="view"></div>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const tg=window.Telegram&&window.Telegram.WebApp;
+try{if(tg){tg.ready();tg.expand();if(tg.colorScheme)document.documentElement.dataset.theme=tg.colorScheme}}catch(e){}
+
+const SITES=[["gdz.ru","#c0805a"],["reshutka.ru","#5b9a7a"],["reshak.ru","#5b7db1"],["pomogalka.me","#a06f98"]];
+const BASE="https://reshutka.ru/";
+// Прямая ссылка на задание для reshutka.ru, например BASE+"{path}/{n}/". Пусто = поиск через Google.
+const TASK_URL="";
+const CELLS=["#5b7db1","#6a8caf","#5f8a8b","#7a86b6","#6f8f7a"];
+
+const D={
+"1":[["Математика","1class/matematika"],["Русский язык","1class/russkiy"],["Окружающий мир","1class/okruzhayuschiy-mir"]],
+"2":[["Математика (Моро)","2-klass/matematika/moro"],["Русский язык (Канакина)","2-klass/russkiy/kanakina"],["Английский язык","2-klass/english"],["Окружающий мир (Плешаков)","2-klass/okruzhayuschiy-mir/notebook-pleshakov"]],
+"3":[["Математика (Моро)","3-klass/matematika/moro"],["Русский язык (Канакина)","3-klass/russkiy/kanakina"],["Английский язык","3-klass/english"],["Окружающий мир (Плешаков)","3-klass/okruzhayuschiy-mir/notebook-pleshakov"]],
+"4":[["Математика (Моро)","4klass/matematika/moro"],["Русский язык (Канакина)","4klass/russkiy/kanakina"],["Английский язык","4klass/english"],["Окружающий мир (Плешаков)","4klass/okruzhayuschiy-mir/notebook-pleshakov"]],
+"5":[["Математика (Виленкин)","5-klass/matematika/vilenkin"],["Русский язык (Ладыженская)","5-klass/russkiy/ladyzhenskaya"],["Английский язык (Ваулина)","5-klass/english/vaulina"],["Биология","5-klass/biology"],["История","5-klass/history"]],
+"6":[["Математика (Виленкин)","6class/matematika/vilenkin"],["Русский язык (Баранов)","6class/russkiy-yazyik/baranov"],["Английский язык (Ваулина)","6class/english/vaulina"],["Биология","6class/biology"],["Обществознание","6class/obshchestvo"],["История","6class/history"]],
+"7":[["Алгебра (Макарычев)","7-klass/algebra/makarychev"],["Геометрия (Атанасян)","7-klass/geometriya/atanasyan"],["Русский язык (Баранов)","7-klass/russkiy/baranov"],["Английский язык","7-klass/angliyskiy"],["Физика","7-klass/fizika"],["История","7-klass/history"],["Обществознание","7-klass/obshchestvo"]],
+"8":[["Алгебра (Макарычев)","8klass/algebra/makarichev"],["Геометрия","8klass/geometriya"],["Русский язык (Бархударов)","8klass/russkiy/barhudarov"],["Английский язык (Ваулина)","8klass/angliyskiy/vaulina"],["История","8klass/history"],["География","8klass/geography"],["Обществознание","8klass/obshchestvoznanie"],["Биология","8klass/biology"]],
+"9":[["Алгебра (Макарычев)","9klass/algebra/makarichev"],["Геометрия","9klass/geometriya"],["Русский язык (Бархударов)","9klass/russkiy/barhudarov"],["Английский язык (Ваулина)","9klass/angliyskiy/vaulina"],["Обществознание","9klass/obshchestvoznanie"],["Биология","9klass/biology"]],
+"10":[["Обществознание","10klass/obshchestvo"]],
+"11":[["Обществознание","11klass/obshchestvo"]]
+};
+
+const STY=[["окруж",["#7a9a52","#5c7a3c"],"🦋"],["алгебр",["#5b7db1","#455f8c"],"➗"],["геометр",["#5a8fb0","#43708d"],"📐"],["матем",["#5b7db1","#455f8c"],"🔢"],["русск",["#b8695a","#8f4e41"],"✍️"],["англ",["#7a6fb0","#5d5490"],"🇬🇧"],["истор",["#a8845a","#85653f"],"🏛"],["биол",["#5f9575","#477358"],"🌿"],["физик",["#5a9399","#437379"],"⚛️"],["географ",["#5f8fb5","#47708f"],"🌍"],["общест",["#8f6fa8","#6f5486"],"👥"]];
+function sty(n){n=n.toLowerCase();for(const s of STY)if(n.indexOf(s[0])>=0)return s;return["",["#6b7788","#4f5a6a"],"📘"]}
+function split(n){const m=n.match(/^(.*?)\s*\((.*)\)$/);return m?[m[1],m[2]]:[n,""]}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const hap=()=>{try{tg.HapticFeedback.impactOccurred("light")}catch(e){}};
+
+let st={site:-1,cls:"",k:-1};
+
+function link(s,c,k,num){
+  const site=SITES[s][0],it=D[c][k],name=it[0],path=it[1];
+  if(site==="reshutka.ru"){
+    if(num==="")return BASE+path+"/";
+    if(TASK_URL)return TASK_URL.replace("{path}",path).replace("{n}",num);
+  }
+  let q=name.replace(/[()]/g,"")+" "+c+" класс";
+  if(num!=="")q+=" номер "+num;
+  return "https://www.google.com/search?q=site%3A"+site+"+"+encodeURIComponent(q).replace(/%20/g,"+");
+}
+function open(url){
+  try{if(tg&&tg.openLink){tg.openLink(url);return}}catch(e){}
+  window.open(url,"_blank");
+}
+function getH(){
+  let h=[];try{h=JSON.parse(localStorage.getItem("gdz_h"))||[]}catch(e){}
+  return h.filter(x=>SITES[x.s]&&D[x.c]&&D[x.c][x.k]);
+}
+function addH(num){
+  let h=getH().filter(x=>!(x.s===st.site&&x.c===st.cls&&x.k===st.k&&x.n===num));
+  h.unshift({s:st.site,c:st.cls,k:st.k,n:num});
+  try{localStorage.setItem("gdz_h",JSON.stringify(h.slice(0,5)))}catch(e){}
+}
+function back(){
+  if(st.k>=0)st.k=-1;else if(st.cls!=="")st.cls="";else if(st.site>=0)st.site=-1;
+  render();
+}
+function run(num){
+  addH(num);open(link(st.site,st.cls,st.k,num));
+}
+function go(){
+  const raw=$("#n").value.replace(/\s/g,"").replace(",",".");
+  if(!/^\d+(\.\d+)*$/.test(raw)){$("#err").textContent="Напиши номер цифрами, например 245";return}
+  run(raw);
+}
+
+function render(){
+  const step=st.site<0?0:st.cls===""?1:st.k<0?2:3;
+  let ch="";
+  if(st.site>=0)ch+='<button class="chip" data-go="0" style="color:'+SITES[st.site][1]+'">'+esc(SITES[st.site][0])+'</button>';
+  if(st.cls!=="")ch+='<button class="chip" data-go="1">'+st.cls+' класс</button>';
+  $("#chips").innerHTML=ch;
+  try{if(tg&&tg.BackButton){step===0?tg.BackButton.hide():tg.BackButton.show()}}catch(e){}
+  const v=$("#view"),t=$("#title");
+  v.className="";void v.offsetWidth;v.className="scr";
+  if(step===0){
+    t.textContent="Какой сайт?";
+    let h=SITES.map((s,i)=>'<button class="site" data-i="'+i+'" style="--c:'+s[1]+'"><span class="dot">'+esc(s[0][0].toUpperCase())+'</span><b>'+esc(s[0])+'</b></button>').join("");
+    const rec=getH();
+    if(rec.length)h+='<h3>Недавнее</h3>'+rec.map((x,i)=>{const it=D[x.c][x.k];return '<button class="rec" data-r="'+i+'">'+esc(split(it[0])[0])+', '+x.c+' класс'+(x.n?', №'+esc(x.n):', весь учебник')+'<small>'+esc(SITES[x.s][0])+'</small></button>'}).join("");
+    v.innerHTML=h;
+  }else if(step===1){
+    t.textContent="Какой класс?";
+    let g="";for(let i=1;i<=11;i++)g+='<button class="cell" data-i="'+i+'" style="--c:'+CELLS[i%5]+'">'+i+'</button>';
+    v.innerHTML='<div class="grid">'+g+'</div>';
+  }else if(step===2){
+    t.textContent="Какой предмет?";
+    v.innerHTML='<div class="sub2">'+D[st.cls].map((s,i)=>{const y=sty(s[0]),p=split(s[0]);return '<button class="cover" data-i="'+i+'" style="--c1:'+y[1][0]+';--c2:'+y[1][1]+'"><span class="em">'+y[2]+'</span><b>'+esc(p[0])+'</b>'+(p[1]?'<small>'+esc(p[1])+'</small>':'')+'</button>'}).join("")+'</div>';
+  }else{
+    t.textContent="Какое задание?";
+    const s=D[st.cls][st.k],y=sty(s[0]),p=split(s[0]);
+    v.style.setProperty("--c1",y[1][0]);v.style.setProperty("--c2",y[1][1]);
+    v.innerHTML='<div class="cover big" style="--c1:'+y[1][0]+';--c2:'+y[1][1]+'"><span class="em">'+y[2]+'</span><b>'+esc(p[0])+'</b>'+(p[1]?'<small>'+esc(p[1])+'</small>':'')+'</div>'
+      +'<label class="num"><span>№</span><input id="n" inputmode="decimal" placeholder="245" autocomplete="off"></label><p class="err" id="err"></p>'
+      +'<button class="go" id="go">Открыть задание</button><button class="ghost" id="all">Открыть весь учебник</button>';
+    $("#go").onclick=()=>{hap();go()};
+    $("#all").onclick=()=>{hap();run("")};
+    $("#n").onkeydown=e=>{if(e.key==="Enter")go()};
+    $("#n").oninput=()=>{$("#err").textContent=""};
+  }
+}
+
+$("#view").onclick=e=>{
+  const r=e.target.closest("button[data-r]");
+  if(r){const x=getH()[+r.dataset.r];if(x){hap();open(link(x.s,x.c,x.k,x.n))}return}
+  const b=e.target.closest("button[data-i]");if(!b)return;
+  hap();const i=+b.dataset.i;
+  if(st.site<0)st.site=i;else if(st.cls==="")st.cls=String(i);else if(st.k<0)st.k=i;
+  render();
+};
+$("#chips").onclick=e=>{
+  const b=e.target.closest("button[data-go]");if(!b)return;
+  hap();
+  if(b.dataset.go==="0"){st={site:-1,cls:"",k:-1}}else{st.cls="";st.k=-1}
+  render();
+};
+try{if(tg&&tg.BackButton)tg.BackButton.onClick(back)}catch(e){}
+render();
+</script>
+</body>
+</html>
